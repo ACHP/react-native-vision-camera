@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Text,
   useAnimatedValue,
+  useWindowDimensions,
   View,
 } from 'react-native'
 import {
@@ -14,6 +15,7 @@ import {
   useCameraDevices,
   useDepthOutput,
   useFrameOutput,
+  useOrientation,
   usePhotoOutput,
   useVideoOutput,
 } from 'react-native-vision-camera'
@@ -33,6 +35,11 @@ export function CameraScreen() {
   const isAppActive = useIsActive()
   const isScreenFocused = useIsFocused()
   const safePadding = useSafeAreaPadding()
+  const { width, height } = useWindowDimensions()
+  const orientation = useOrientation('interface') ?? 'up'
+  const rotation = { up: 0, right: 90, down: 180, left: 270 }[orientation]
+  const portraitWidth = Math.min(width, height)
+  const portraitHeight = Math.max(width, height)
   const [enablePhoto, setEnablePhoto] = useState(true)
   const [enableVideo, setEnableVideo] = useState(false)
   const [enableFrameStream, setEnableFrameStream] = useState(false)
@@ -234,7 +241,19 @@ export function CameraScreen() {
     )
   }
   return (
-    <View style={[styles.container, safePadding]}>
+    <View
+      style={[
+        styles.container,
+        safePadding,
+        {
+          width: portraitWidth,
+          height: portraitHeight,
+          left: (width - portraitWidth) / 2,
+          top: (height - portraitHeight) / 2,
+          transform: [{ rotate: `${-rotation}deg` }],
+        },
+      ]}
+    >
       <StatusBar barStyle="light-content" />
 
       <CameraView
@@ -288,7 +307,7 @@ export function CameraScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    position: 'absolute',
   },
   flex: {
     flex: 1,
