@@ -17,12 +17,7 @@ const RootStack = createNativeStackNavigator({
       : 'Permissions',
   screens: {
     Permissions: PermissionsScreen,
-    Camera: {
-      screen: CameraScreen,
-      options: {
-        orientation: 'portrait_up',
-      },
-    },
+    Camera: CameraScreen,
     Photo: {
       screen: PhotoScreen,
       options: {
