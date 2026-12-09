@@ -261,6 +261,7 @@ export function CameraScreen() {
         device={device}
         outputs={[photoOutput]}
         mirrorMode={device.position === 'front' ? 'on' : 'off'}
+        implementationMode="compatible"
         orientationSource="device"
         onUIRotationChanged={(rotation) => {
           Animated.spring(uiRotation, {
